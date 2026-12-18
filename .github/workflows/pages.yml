@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: siva-sub/cardflow
-          ref: 59b5fb71b9bf728d6ce8c90d5362a2a70e12dcd2
+          ref: a4d95beb7b9e56b6462b08fd1a1372486318528a
           sparse-checkout: site
           persist-credentials: false
       - run: |
