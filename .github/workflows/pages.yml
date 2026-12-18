@@ -19,12 +19,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: siva-sub/cardflow
-          ref: 8b595e839eaa096dc61e29679bc8e12fb9a7e95a
+          ref: 8cdba8574f7aec60c9e7b4087ecfe389dadbb970
           sparse-checkout: site
           persist-credentials: false
       - run: |
           test -s site/index.html
           test -s site/robots.txt
+          test -s site/sitemap.xml
+      - name: Create a per-release IndexNow ownership proof
+        run: |
+          key=$(openssl rand -hex 16)
+          printf '%s' "$key" > "site/$key.txt"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: site/
